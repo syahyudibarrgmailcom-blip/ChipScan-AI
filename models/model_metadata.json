@@ -1,0 +1,66 @@
+{
+  "project": "ChipScan AI",
+  "dataset": "akhatova/pcb-defects",
+  "backbone": "ResNet50",
+  "best_model_label": "2B. ResNet50 Fine-Tuned (Modul 5)",
+  "img_size": [
+    224,
+    224
+  ],
+  "preprocess_mode": "resnet_caffe",
+  "roi_pad_ratio": 0.5,
+  "roi_min_pad": 32,
+  "seed": 42,
+  "models": {
+    "chipscan_cnn_baseline.keras": {
+      "label": "1A. Custom CNN Baseline (Modul 3)",
+      "img_size": [
+        224,
+        224
+      ],
+      "preprocess_mode": "raw_255",
+      "test_accuracy": 0.8881,
+      "test_f1_macro": 0.8856
+    },
+    "chipscan_cnn_improved.keras": {
+      "label": "1B. Custom CNN Improved (Modul 4)",
+      "img_size": [
+        224,
+        224
+      ],
+      "preprocess_mode": "raw_255",
+      "test_accuracy": 0.1723,
+      "test_f1_macro": 0.049
+    },
+    "chipscan_resnet50_fe.keras": {
+      "label": "2A. ResNet50 Feature Extraction (Modul 5)",
+      "img_size": [
+        224,
+        224
+      ],
+      "preprocess_mode": "resnet_caffe",
+      "test_accuracy": 0.7852,
+      "test_f1_macro": 0.7779
+    },
+    "chipscan_resnet50_finetuned.keras": {
+      "label": "2B. ResNet50 Fine-Tuned (Modul 5)",
+      "img_size": [
+        224,
+        224
+      ],
+      "preprocess_mode": "resnet_caffe",
+      "test_accuracy": 0.9575,
+      "test_f1_macro": 0.9565
+    },
+    "chipscan_best_model.keras": {
+      "label": "2B. ResNet50 Fine-Tuned (Modul 5)",
+      "img_size": [
+        224,
+        224
+      ],
+      "preprocess_mode": "resnet_caffe",
+      "test_accuracy": 0.9575,
+      "test_f1_macro": 0.9565
+    }
+  }
+}

@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+__pypackages__/
+.pdm-python
+.pdm-build/
+
+# Jupyter / Colab
+.ipynb_checkpoints/
+
+# Datasets (jangan di-commit karena berukuran besar)
+data/
+dataset/
+pcb_roi_dataset/
+kagglehub/
+*.zip
+
+# Artifacts besar (opsional: hapus baris *.keras jika ingin push model kecil ke GitHub)
+# models/*.keras
+# models/*.h5
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

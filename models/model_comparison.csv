@@ -1,0 +1,5 @@
+Model,Test Loss,Test Accuracy,Macro Precision,Macro Recall,Macro F1
+2B. ResNet50 Fine-Tuned (Modul 5),0.1834,0.9575,0.9567,0.9565,0.9565
+1A. Custom CNN Baseline (Modul 3),0.401,0.8881,0.8869,0.8856,0.8856
+2A. ResNet50 Feature Extraction (Modul 5),0.5637,0.7852,0.7777,0.7813,0.7779
+1B. Custom CNN Improved (Modul 4),1.9402,0.1723,0.0287,0.1667,0.049

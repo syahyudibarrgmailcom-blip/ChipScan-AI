@@ -1,0 +1,23 @@
+[project]
+name = "chipscan-ai"
+version = "0.1.0"
+description = "Klasifikasi Cacat PCB (ChipScan AI) berbasis Custom CNN & Transfer Learning ResNet50 - UAP Pembelajaran Mesin UMM"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "pillow>=10.0",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "scikit-learn>=1.4",
+    "tensorflow>=2.16",
+    "streamlit>=1.38",
+    "joblib>=1.3",
+]
+
+[tool.pdm]
+distribution = false
+
+[tool.pdm.scripts]
+app = "streamlit run src/app.py"

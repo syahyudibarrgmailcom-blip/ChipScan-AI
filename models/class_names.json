@@ -1,0 +1,26 @@
+{
+  "class_names": [
+    "missing_hole",
+    "mouse_bite",
+    "open_circuit",
+    "short",
+    "spur",
+    "spurious_copper"
+  ],
+  "display_names": {
+    "missing_hole": "Missing Hole",
+    "mouse_bite": "Mouse Bite",
+    "open_circuit": "Open Circuit",
+    "short": "Short",
+    "spur": "Spur",
+    "spurious_copper": "Spurious Copper"
+  },
+  "descriptions": {
+    "missing_hole": "Lubang bor/via hilang pada posisi jalur PCB.",
+    "mouse_bite": "Lekukan/gerigi kecil tidak beraturan pada tepi jalur tembaga.",
+    "open_circuit": "Jalur tembaga terputus sehingga arus tidak mengalir.",
+    "short": "Dua jalur tembaga yang seharusnya terpisah saling terhubung.",
+    "spur": "Tonjolan logam runcing kecil pada sisi jalur tembaga.",
+    "spurious_copper": "Sisa/bercak tembaga berlebih di area isolasi PCB."
+  }
+}

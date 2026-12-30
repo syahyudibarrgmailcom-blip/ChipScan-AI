@@ -23,6 +23,7 @@ from PIL import Image
 SRC_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SRC_DIR.parent
 MODELS_DIR = PROJECT_ROOT / "models"
+DEMO_DIR = PROJECT_ROOT / "demo_samples"
 
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
@@ -205,30 +206,57 @@ def render_prediction_tab(
 
     mode = st.radio(
         "Mode Input Gambar",
-        options=["Gambar Crop ROI Langsung", "Gambar PCB Penuh + Crop Manual", "Gambar PCB Penuh + File XML"],
+        options=[
+            "Gambar Crop ROI Langsung",
+            "Coba Contoh Demo Bawaan",
+            "Gambar PCB Penuh + Crop Manual",
+            "Gambar PCB Penuh + File XML",
+        ],
         horizontal=True,
     )
 
-    col_up1, col_up2 = st.columns([2, 1])
-    with col_up1:
-        uploaded_img = st.file_uploader(
-            "Unggah Citra PCB (JPG/PNG)",
-            type=["jpg", "jpeg", "png", "bmp"],
-        )
+    uploaded_img = None
     uploaded_xml = None
-    if mode == "Gambar PCB Penuh + File XML":
-        with col_up2:
-            uploaded_xml = st.file_uploader("Unggah Anotasi XML (opsional)", type=["xml"])
+    selected_demo_path: Optional[Path] = None
 
-    if not uploaded_img:
-        st.info("Silakan unggah citra PCB untuk memulai prediksi.")
+    if mode == "Coba Contoh Demo Bawaan":
+        demo_files = sorted(DEMO_DIR.glob("*.png")) if DEMO_DIR.exists() else []
+        if not demo_files:
+            st.warning("Folder `demo_samples/` belum tersedia.")
+            return
+        selected_demo_path = st.selectbox(
+            "Pilih Gambar Contoh Cacat PCB (Test Set Asli)",
+            options=demo_files,
+            format_func=lambda p: f"{p.stem} ({display_class_name(p.stem.rsplit('_', 1)[0])})",
+        )
+    else:
+        col_up1, col_up2 = st.columns([2, 1])
+        with col_up1:
+            uploaded_img = st.file_uploader(
+                "Unggah Citra PCB (JPG/PNG)",
+                type=["jpg", "jpeg", "png", "bmp"],
+            )
+        if mode == "Gambar PCB Penuh + File XML":
+            with col_up2:
+                uploaded_xml = st.file_uploader("Unggah Anotasi XML (opsional)", type=["xml"])
+
+    if selected_demo_path is not None:
+        pil_img = Image.open(selected_demo_path).convert("RGB")
+        true_demo_label = format_class_name(selected_demo_path.stem.rsplit("_", 1)[0])
+        st.image(pil_img, caption=f"Contoh Demo: {selected_demo_path.name} ({pil_img.size[0]}×{pil_img.size[1]}px)", width=280)
+    elif uploaded_img is not None:
+        pil_img = Image.open(uploaded_img).convert("RGB")
+        true_demo_label = None
+    else:
+        st.info("Silakan unggah citra PCB atau pilih mode **Coba Contoh Demo Bawaan** untuk memulai prediksi.")
         return
 
-    pil_img = Image.open(uploaded_img).convert("RGB")
     img_w, img_h = pil_img.size
     roi_images: List[Tuple[str, Image.Image, Optional[Tuple[int, int, int, int]], Optional[str]]] = []
 
-    if mode == "Gambar Crop ROI Langsung":
+    if mode == "Coba Contoh Demo Bawaan":
+        roi_images.append((f"Demo: {selected_demo_path.name}", pil_img, None, true_demo_label))
+    elif mode == "Gambar Crop ROI Langsung":
         roi_images.append(("ROI Input", pil_img, None, None))
     elif mode == "Gambar PCB Penuh + Crop Manual":
         st.markdown("##### Pilih Area ROI Cacat pada PCB")
@@ -312,7 +340,7 @@ def render_prediction_tab(
                     if true_label:
                         status_ok = true_label == pred_key
                         m3.metric(
-                            "Ground Truth XML",
+                            "Ground Truth",
                             display_class_name(true_label),
                             delta="BENAR" if status_ok else "SALAH",
                             delta_color="normal" if status_ok else "inverse",

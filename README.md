@@ -1,5 +1,9 @@
 # ChipScan AI: Klasifikasi Cacat pada Komponen PCB Menggunakan MobileNetV2 dan ResNet50 Berbasis Web
 
+[![Live Demo Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://chipscan-ai-gdk77rdcjuqhvr6auqi8hz.streamlit.app/)
+
+🌐 **Live Web App:** https://chipscan-ai-gdk77rdcjuqhvr6auqi8hz.streamlit.app/
+
 Proyek **Ujian Akhir Praktikum (UAP) Pembelajaran Mesin** (Kategori: **Technology**) untuk mengklasifikasikan **6 jenis cacat pada Printed Circuit Board (PCB)** dari dataset [`akhatova/pcb-defects`](https://www.kaggle.com/datasets/akhatova/pcb-defects) dengan menerapkan seluruh alur materi **Modul 1 sampai Modul 6**.
 
 > **Status Model Saat Ini:**

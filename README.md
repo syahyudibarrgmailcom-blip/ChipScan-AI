@@ -1,6 +1,10 @@
-# ChipScan AI — Klasifikasi Cacat PCB (UAP Pembelajaran Mesin UMM)
+# ChipScan AI: Klasifikasi Cacat pada Komponen PCB Menggunakan MobileNetV2 dan ResNet50 Berbasis Web
 
-Proyek **Ujian Akhir Praktikum (UAP) Pembelajaran Mesin** untuk mengklasifikasikan **6 jenis cacat pada Printed Circuit Board (PCB)** dari dataset [`akhatova/pcb-defects`](https://www.kaggle.com/datasets/akhatova/pcb-defects) dengan menerapkan seluruh alur materi **Modul 1 sampai Modul 6**.
+Proyek **Ujian Akhir Praktikum (UAP) Pembelajaran Mesin** (Kategori: **Technology**) untuk mengklasifikasikan **6 jenis cacat pada Printed Circuit Board (PCB)** dari dataset [`akhatova/pcb-defects`](https://www.kaggle.com/datasets/akhatova/pcb-defects) dengan menerapkan seluruh alur materi **Modul 1 sampai Modul 6**.
+
+> **Status Model Saat Ini:**
+> - **ResNet50** (Feature Extraction & Fine-Tuning) dan **Custom CNN** (Baseline & Improved) sudah selesai dilatih & terpasang di `models/` (`chipscan_best_model.keras` = **95.75% Test Accuracy**).
+> - **MobileNetV2** (Feature Extraction & Fine-Tuning) sudah ditambahkan lengkap di `notebooks/ChipScan_AI_UAP.ipynb`, `src/preprocessing.py`, dan `src/app.py` — tinggal dijalankan di Google Colab untuk melengkapi perbandingan angka MobileNetV2 vs ResNet50.
 
 ## Hasil Eksperimen (Test Set — 447 Sampel ROI)
 
@@ -34,7 +38,7 @@ Proyek **Ujian Akhir Praktikum (UAP) Pembelajaran Mesin** untuk mengklasifikasik
 | **Modul 2** | Teks & Evaluasi | Normalisasi label kelas/metadata XML, `classification_report`, `confusion_matrix`, uji data baru |
 | **Modul 3** | Klasifikasi Citra (CNN) | Crop ROI persegi dari anotasi PASCAL VOC XML + **Model 1A Custom CNN Baseline** |
 | **Modul 4** | Overfitting & Underfitting | Eksperimen bertahap **Model 1B Custom CNN Improved** (Data Augmentation khusus train, BatchNorm, Dropout, L2, EarlyStopping, ReduceLROnPlateau) & analisis kurva training vs validation |
-| **Modul 5** | Transfer Learning | `remove_corrupt_images`, EDA, **Model 2A ResNet50 Feature Extraction** (Network Surgery) & **Model 2B ResNet50 Fine-Tuning** (unfreeze 30 layer terakhir, BatchNorm tetap frozen), prediksi 10 sampel acak |
+| **Modul 5** | Transfer Learning | `remove_corrupt_images`, EDA, **ResNet50 & MobileNetV2** (Feature Extraction / Network Surgery & Fine-Tuning 30 layer terakhir, BatchNorm tetap frozen), prediksi 10 sampel acak |
 | **Modul 6** | Web Deployment | Manajemen dependensi **PDM** (`pyproject.toml`), konsistensi preprocessing (`src/preprocessing.py` & `model_metadata.json`), dashboard **Streamlit** (`src/app.py`) |
 
 ## Struktur Repository

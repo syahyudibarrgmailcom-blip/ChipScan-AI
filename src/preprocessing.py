@@ -135,6 +135,8 @@ def preprocess_for_model(
         preprocess_mode:
             - "resnet_caffe": RGB -> BGR lalu dikurangi mean ImageNet [103.939, 116.779, 123.68]
               (identik dengan `tensorflow.keras.applications.resnet.preprocess_input`).
+            - "mobilenet_v2": Skalakan piksel [0, 255] ke [-1, 1] via `(arr / 127.5) - 1.0`
+              (identik dengan `tensorflow.keras.applications.mobilenet_v2.preprocess_input`).
             - "rescale_01": Normalisasi piksel [0, 1] (identik dengan `Rescaling(1./255)`).
             - "raw_255": Float32 rentang [0, 255] (dipakai bila layer normalisasi ada di dalam model).
     """
@@ -148,6 +150,9 @@ def preprocess_for_model(
         arr[..., 0] -= 103.939
         arr[..., 1] -= 116.779
         arr[..., 2] -= 123.68
+    elif preprocess_mode == "mobilenet_v2":
+        # Identik dengan keras.applications.mobilenet_v2.preprocess_input
+        arr = (arr / 127.5) - 1.0
     elif preprocess_mode == "rescale_01":
         arr = arr / 255.0
     elif preprocess_mode == "raw_255":

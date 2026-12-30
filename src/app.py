@@ -120,15 +120,17 @@ def resolve_model_config(model_path: Path) -> Tuple[List[str], Tuple[int, int], 
     raw_size = model_cfg.get("img_size") or metadata.get("img_size") or [224, 224]
     img_size = (int(raw_size[0]), int(raw_size[1]))
 
-    preprocess_mode = model_cfg.get("preprocess_mode") or metadata.get("preprocess_mode")
+    preprocess_mode = model_cfg.get("preprocess_mode")
     if not preprocess_mode:
         lower_name = model_path.name.lower()
-        if "cnn" in lower_name:
+        if "mobilenet" in lower_name:
+            preprocess_mode = "mobilenet_v2"
+        elif "cnn" in lower_name:
             preprocess_mode = "raw_255"
         elif "resnet" in lower_name:
             preprocess_mode = "resnet_caffe"
         else:
-            preprocess_mode = "raw_255"
+            preprocess_mode = metadata.get("preprocess_mode", "raw_255")
 
     return class_names, img_size, preprocess_mode, model_cfg or metadata
 
@@ -391,6 +393,7 @@ def render_evaluation_tab() -> None:
     plot_candidates = [
         ("comparison_chart.png", "Perbandingan Performa Seluruh Model"),
         ("learning_curves_resnet.png", "Kurva Training & Validation — ResNet50"),
+        ("learning_curves_mobilenetv2.png", "Kurva Training & Validation — MobileNetV2"),
         ("learning_curves_cnn.png", "Kurva Training & Validation — Custom CNN"),
         ("confusion_matrix_best.png", "Confusion Matrix — Model Terbaik (Test Set)"),
         ("sample_predictions_test.png", "Prediksi 10 Sampel Acak Data Uji"),
@@ -444,8 +447,8 @@ def render_about_tab() -> None:
             },
             {
                 "Modul": "Modul 5 — Transfer Learning",
-                "Konsep yang Dipelajari": "ResNet pre-trained ImageNet, Network Surgery, Fine-Tuning, remove_corrupt_images, EDA, 10 prediksi acak",
-                "Implementasi di ChipScan AI": "Model 2A ResNet50/101 Feature Extraction & Model 2B Fine-Tuning (30 layer terakhir dibuka, BN tetap frozen)",
+                "Konsep yang Dipelajari": "Pre-trained CNN ImageNet, Network Surgery, Fine-Tuning, remove_corrupt_images, EDA, 10 prediksi acak",
+                "Implementasi di ChipScan AI": "Perbandingan ResNet50 & MobileNetV2 (Feature Extraction & Fine-Tuning 30 layer terakhir, BN tetap frozen)",
             },
             {
                 "Modul": "Modul 6 — Deployment Web",
@@ -466,9 +469,9 @@ def render_about_tab() -> None:
 
 
 def main() -> None:
-    st.title("🔬 ChipScan AI — Deteksi & Klasifikasi Cacat PCB")
+    st.title("🔬 ChipScan AI — Klasifikasi Cacat pada Komponen PCB")
     st.caption(
-        "Perbandingan **Custom CNN (Modul 3–4)** vs **Transfer Learning ResNet50 (Modul 5)** "
+        "Perbandingan **MobileNetV2 & ResNet50 (Transfer Learning, Modul 5)** serta baseline **Custom CNN (Modul 3–4)** "
         "dengan deployment **PDM + Streamlit (Modul 6)**."
     )
 
